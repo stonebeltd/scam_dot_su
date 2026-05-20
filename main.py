@@ -16,7 +16,6 @@ def main(page: ft.Page):
     # лучше не думай об этом коде
     router = AppRouter(page)
     page.on_route_change = router.route_change
-    page.on_view_pop
     router.route_change(None)
 
 ft.run(main)

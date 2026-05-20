@@ -5,7 +5,6 @@ import flet as ft
 
 class AppState:
     MAX_ERRORS = 3
-    INIT_MAILS_QUANTITY = 0
     mails = {}
     errors = 0
     answered_mails = set()
