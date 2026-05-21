@@ -1,6 +1,5 @@
 from state.app_state import AppState
 from models.mail import Mail
-from controllers.main_controller import MainController
 from ui.components.popup_antivirus import AntivirusPopup
 from ui.components.popup_boss import BossPopup
 
@@ -11,11 +10,9 @@ class MailController:
     
     @staticmethod
     def show_popup(event_type: str, text: str, on_close_callback):
-        # Принимаем колбэк, который выполнится при закрытии попапа
         def close_popup(e):
             popup.open = False
             AppState.page.update()
-            # После того как закрыли окно, вызываем логику перехода
             on_close_callback()
 
         popup_class = AntivirusPopup if event_type == "antivirus" else BossPopup

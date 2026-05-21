@@ -4,7 +4,7 @@ from state.app_state import AppState
 
 
 class BadEndingView(ft.View):
-    def __init__(self, page: ft.Page):
+    def __init__(self):
         super().__init__(route="/bad_ending")
 
         self.controls = [

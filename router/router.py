@@ -24,9 +24,9 @@ class AppRouter:
             self.page.views.append(MailView(mail_id))
 
         elif route == "/good_ending":
-            self.page.views.append(GoodEndingView(self.page))
+            self.page.views.append(GoodEndingView())
 
         elif route == "/bad_ending":
-            self.page.views.append(BadEndingView(self.page))
+            self.page.views.append(BadEndingView())
 
         self.page.update()

@@ -1,3 +1,4 @@
+import os  # Добавляем для работы с переменными окружения
 import flet as ft
 from router.router import AppRouter
 from state.app_state import AppState
@@ -13,9 +14,18 @@ def main(page: ft.Page):
     AppState.opened_mails = set()
     AppState.page = page
 
-    # лучше не думай об этом коде
+    # Не думаем об этом коде :)
     router = AppRouter(page)
     page.on_route_change = router.route_change
     router.route_change(None)
 
-ft.run(main)
+
+if __name__ == "__main__":
+    port = int(os.getenv("PORT", 8000))
+    
+    ft.app(
+        target=main, 
+        view=ft.AppView.WEB_BROWSER,
+        host="0.0.0.0",
+        port=port
+    )
