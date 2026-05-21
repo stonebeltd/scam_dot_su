@@ -1,26 +1,32 @@
-import os  # Добавляем для работы с переменными окружения
+import os
 import flet as ft
 from router.router import AppRouter
-from state.app_state import AppState
 from services.mail_service import MailService
 
 
 def main(page: ft.Page):
+    """
+    Точка входа
+    """
+
     page.title = "scam.su"
 
-    AppState.mail_service = MailService()
-    AppState.mails = AppState.mail_service.load_mails()
-    AppState.errors = 0
-    AppState.opened_mails = set()
-    AppState.page = page
+    page.mail_service = MailService()
+    page.mails = page.mail_service.load_mails()
+    page.errors = 0
+    page.answered_mails = set()
 
-    # Не думаем об этом коде :)
     router = AppRouter(page)
     page.on_route_change = router.route_change
     router.route_change(None)
 
 
 if __name__ == "__main__":
+    """
+    Порт из env
+    Запуск как web сервер
+    """
+
     port = int(os.getenv("PORT", 8000))
     
     ft.app(

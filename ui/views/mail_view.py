@@ -1,15 +1,16 @@
-import flet as ft
 from controllers.mail_controller import MailController
-from state.app_state import AppState
-
+import flet as ft
 
 class MailView(ft.View):
-    def __init__(self, mail_id: int):
+    def __init__(self, page: ft.Page, mail_id: int):
         super().__init__(route=f"/mail_{mail_id}")
+        self.current_page = page
         self.mail_id = mail_id
-        self.mail = MailController.get_mail(mail_id)
+        
+        self.mail = MailController.get_mail(self.current_page, mail_id)
 
-        self.error_text = ft.Text(f"Ошибок: {AppState.errors} / {AppState.MAX_ERRORS}")
+        MAX_ERRORS = 3
+        self.error_text = ft.Text(f"Ошибок: {self.current_page.errors} / {MAX_ERRORS}")
 
         self.controls = [
             ft.Column([
@@ -23,11 +24,10 @@ class MailView(ft.View):
                 ft.ElevatedButton("Отклонить", on_click=lambda _: self._submit_answer(False)),
                 ft.ElevatedButton("Принять", on_click=lambda _: self._submit_answer(True)),
                 ft.Container(expand=True),
-                ft.ElevatedButton("Назад", on_click=lambda _: AppState.page.go("/")),
+                ft.ElevatedButton("Назад", on_click=lambda _: self.current_page.go("/")),
             ]),
             self.error_text,
         ]
 
     def _submit_answer(self, user_accepted: bool):
-        MailController.answer_handler(self.mail_id, user_accepted)
-        
+        MailController.answer_handler(self.current_page, self.mail_id, user_accepted)

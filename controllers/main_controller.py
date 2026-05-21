@@ -1,9 +1,10 @@
-from state.app_state import AppState
+import flet as ft
 
 
 class MainController:
     @staticmethod
-    def restart():
-        AppState.errors = 0
-        AppState.answered_mails = set()
-        AppState.page.go("/")
+    def restart(page: ft.Page):
+        page.errors = 0
+        page.answered_mails = set()
+        
+        page.go("/")

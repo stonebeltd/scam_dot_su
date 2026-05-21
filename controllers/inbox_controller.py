@@ -1,12 +1,12 @@
-from state.app_state import AppState
+import flet as ft
 from models.mail import Mail
 from typing import List
 
 
 class InboxController:
     @staticmethod
-    def get_unanswered_mails() -> List[Mail]:
+    def get_unanswered_mails(page: ft.Page) -> List[Mail]:
         return [
-            mail for mail in AppState.mails.values() 
-            if mail.id not in AppState.answered_mails
+            mail for mail in page.mails.values() 
+            if mail.id not in page.answered_mails
         ]

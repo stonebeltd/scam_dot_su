@@ -17,16 +17,16 @@ class AppRouter:
         self.page.views.clear()
 
         if route == "/":
-            self.page.views.append(InboxView())
+            self.page.views.append(InboxView(self.page))
 
         elif route.startswith("/mail_"):
             mail_id = int(route.replace("/mail_", ""))
-            self.page.views.append(MailView(mail_id))
+            self.page.views.append(MailView(self.page, mail_id))
 
         elif route == "/good_ending":
-            self.page.views.append(GoodEndingView())
+            self.page.views.append(GoodEndingView(self.page))
 
         elif route == "/bad_ending":
-            self.page.views.append(BadEndingView())
+            self.page.views.append(BadEndingView(self.page))
 
         self.page.update()
