@@ -23,7 +23,8 @@ class InboxView(ft.View):
             ft.Text("Входящие", size=24, weight=ft.FontWeight.BOLD),
             ft.Text(f"Ошибок: {AppState.errors} / {AppState.MAX_ERRORS}"), 
             ft.Divider(),
-            ft.Column(items, scroll=ft.ScrollMode.AUTO), 
+            # expand=True заставит колонку занять всё доступное место и активирует скролл
+            ft.Column(items, scroll=ft.ScrollMode.AUTO, expand=True), 
         ]
 
     def open_mail(self, mail_id: int):

@@ -10,11 +10,15 @@ class MailController:
         return AppState.mails[mail_id]
     
     @staticmethod
-    def show_popup(type: str, text: str):
+    def show_popup(event_type: str, text: str, on_close_callback):
+        # Принимаем колбэк, который выполнится при закрытии попапа
         def close_popup(e):
             popup.open = False
+            AppState.page.update()
+            # После того как закрыли окно, вызываем логику перехода
+            on_close_callback()
 
-        popup_class = AntivirusPopup if type == "antivirus" else BossPopup
+        popup_class = AntivirusPopup if event_type == "antivirus" else BossPopup
         popup = popup_class(text, close_popup)
         
         AppState.page.overlay.append(popup)
@@ -26,16 +30,16 @@ class MailController:
         mail = AppState.mails[mail_id]
         AppState.answered_mails.add(mail_id)
         
+        def navigate_after_action():
+            if AppState.errors >= AppState.MAX_ERRORS:
+                AppState.page.go("/bad_ending")
+            elif len(AppState.answered_mails) >= len(AppState.mails):
+                AppState.page.go("/good_ending")
+            else:
+                AppState.page.go("/")
+
         if mail.right_answer != user_answer:
-            MailController.show_popup(mail.bad_event.event_type, mail.bad_event.text)
             AppState.errors += 1
-        
-
-        if (AppState.errors >= AppState.MAX_ERRORS):
-            AppState.page.go("/bad_ending")
-
-        elif (len(AppState.answered_mails) >= len(AppState.mails)):
-            AppState.page.go("/good_ending")
-
+            MailController.show_popup(mail.bad_event.event_type, mail.bad_event.text, navigate_after_action)
         else:
-            AppState.page.go("/")
+            navigate_after_action()
