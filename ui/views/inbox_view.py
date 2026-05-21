@@ -18,11 +18,9 @@ class InboxView(ft.View):
                 )
             )
 
-        MAX_ERRORS = 3  
-
         self.controls = [
             ft.Text("Входящие", size=24, weight=ft.FontWeight.BOLD),
-            ft.Text(f"Ошибок: {self.current_page.errors} / {MAX_ERRORS}"), 
+            ft.Text(f"Ошибок: {self.current_page.errors} / {self.current_page.MAX_ERRORS}"), 
             ft.Divider(),
             ft.Column(items, scroll=ft.ScrollMode.AUTO, expand=True), 
         ]

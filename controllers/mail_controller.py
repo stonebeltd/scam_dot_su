@@ -23,15 +23,12 @@ class MailController:
         popup.open = True
         page.update()
     
-    @staticmethod
     def answer_handler(page: ft.Page, mail_id: int, user_answer: bool):
         mail = page.mails[mail_id]
         page.answered_mails.add(mail_id)
-        
-        MAX_ERRORS = 3
 
         def navigate_after_action():
-            if page.errors >= MAX_ERRORS:
+            if page.errors >= page.MAX_ERRORS:
                 page.go("/bad_ending")
             elif len(page.answered_mails) >= len(page.mails):
                 page.go("/good_ending")

@@ -15,6 +15,7 @@ def main(page: ft.Page):
     page.mails = page.mail_service.load_mails()
     page.errors = 0
     page.answered_mails = set()
+    page.MAX_ERRORS = 3
 
     router = AppRouter(page)
     page.on_route_change = router.route_change

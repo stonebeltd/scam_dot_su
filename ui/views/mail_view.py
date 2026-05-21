@@ -9,8 +9,7 @@ class MailView(ft.View):
         
         self.mail = MailController.get_mail(self.current_page, mail_id)
 
-        MAX_ERRORS = 3
-        self.error_text = ft.Text(f"Ошибок: {self.current_page.errors} / {MAX_ERRORS}")
+        self.error_text = ft.Text(f"Ошибок: {self.current_page.errors} / {self.current_page.MAX_ERRORS}")
 
         self.controls = [
             ft.Column([
