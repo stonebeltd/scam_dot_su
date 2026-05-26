@@ -1,38 +1,41 @@
 import os
+
 import flet as ft
+
 from router.router import AppRouter
-from services.mail_service import MailService
+from state.app_context import AppContext
 
 
 def main(page: ft.Page):
     """
-    Точка входа
+    Точка входа.
     """
 
     page.title = "scam.su"
 
-    page.mail_service = MailService()
-    page.mails = page.mail_service.load_mails()
-    page.errors = 0
-    page.answered_mails = set()
-    page.MAX_ERRORS = 3
+    ctx = AppContext()
 
-    router = AppRouter(page)
+    page.theme_mode = ft.ThemeMode.DARK
+    page.bgcolor = ft.Colors.GREY_900
+
+    router = AppRouter(page, ctx)
     page.on_route_change = router.route_change
+    page.on_view_pop = router.view_pop
+
     router.route_change(None)
 
 
 if __name__ == "__main__":
     """
-    Порт из env
-    Запуск как web сервер
+    Порт из env.
+    Запуск как web сервер.
     """
 
     port = int(os.getenv("PORT", 8000))
-    
-    ft.app(
-        target=main, 
+
+    ft.run(
+        main=main,
         view=ft.AppView.WEB_BROWSER,
         host="0.0.0.0",
-        port=port
+        port=port,
     )

@@ -1,4 +1,8 @@
+from dataclasses import dataclass
+
+from typing_extensions import Literal
+
+@dataclass
 class BadEvent:
-    def __init__(self, event_type: str, text: str):
-        self.event_type = event_type   # "antivirus" или "boss"
-        self.text = text
+    event_type: Literal["antivirus", "boss"]
+    text: str
