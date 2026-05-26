@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
 
 from services.mail_service import MailService
 
@@ -39,6 +39,7 @@ class AppContext:
 
     mail_service: MailService = field(default_factory=MailService)
     game: GameState = field(default_factory=GameState)
+    mail_id: Optional[int] = None
 
     def __post_init__(self) -> None:
         self.game.reset(self.mail_service)

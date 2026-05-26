@@ -7,12 +7,9 @@ import flet as ft
 from state.app_context import AppContext
 from utils.navigation import navigate
 
-try:
-    from ui.components.popup_antivirus import AntivirusPopup
-    from ui.components.popup_boss import BossPopup
-except ModuleNotFoundError:
-    from ui.popup_antivirus import AntivirusPopup
-    from ui.popup_boss import BossPopup
+
+from ui.popups.popup_antivirus import AntivirusPopup
+from ui.popups.popup_boss import BossPopup
 
 if TYPE_CHECKING:
     from models.mail import Mail
@@ -20,8 +17,10 @@ if TYPE_CHECKING:
 
 class MailController:
     @staticmethod
-    def get_mail(ctx: AppContext, mail_id: int) -> "Mail | None":
-        return ctx.game.mails.get(mail_id)
+    def get_mail(ctx: AppContext) -> "Mail | None":
+        if not ctx.mail_id:
+            return None
+        return ctx.game.mails.get(ctx.mail_id)
 
     @staticmethod
     def show_popup(
@@ -46,7 +45,6 @@ class MailController:
     def answer_handler(
         page: ft.Page,
         ctx: AppContext,
-        mail_id: int,
         user_answer: bool,
     ) -> bool:
         """Обрабатывает ответ пользователя.
@@ -54,12 +52,15 @@ class MailController:
         Возвращает True, если навигация уже выполнена или отложена до закрытия popup.
         Возвращает False, если экран может сам локально обновиться без перехода.
         """
-
-        mail = MailController.get_mail(ctx, mail_id)
+        mail_id = ctx.mail_id
+        if not mail_id:
+            return False
+        mail = MailController.get_mail(ctx)
         if mail is None or mail_id in ctx.game.answered_mails:
             return False
 
         ctx.game.answered_mails.add(mail_id)
+        ctx.mail_id = None
 
         def navigate_after_action() -> None:
             if ctx.game.is_failed():

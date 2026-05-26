@@ -1,13 +1,17 @@
+from __future__ import annotations
+
 import flet as ft
 
 from controllers.main_controller import MainController
+from state.app_context import AppContext
 from ui.theme import BACKGROUND_COLOR, PRIMARY_COLOR
 
 
 class GoodEndingView(ft.View):
-    def __init__(self, page: ft.Page):
+    def __init__(self, page: ft.Page, ctx: AppContext):
         super().__init__(route="/good_ending")
         self.current_page = page
+        self.ctx = ctx
         self.controls = [
             ft.Container(
                 content=ft.Column(
@@ -23,7 +27,7 @@ class GoodEndingView(ft.View):
                         ),
                         ft.Container(height=20),
                         ft.Text(
-                            f"Вы разобрали все письма с {self.current_page.errors} ошибками.",
+                            f"Вы разобрали все письма с {self.ctx.game.errors} ошибками.",
                             size=18,
                             text_align=ft.TextAlign.CENTER,
                             color=ft.Colors.GREY_300,
@@ -38,9 +42,8 @@ class GoodEndingView(ft.View):
                         ft.Button(
                             "Играть снова",
                             on_click=lambda e: MainController.restart(
-                                self.current_page
+                                self.current_page, self.ctx
                             ),
-                            # variant=ft.ButtonVariant.ELEVATED,
                             style=ft.ButtonStyle(
                                 bgcolor=PRIMARY_COLOR,
                                 color=ft.Colors.WHITE,

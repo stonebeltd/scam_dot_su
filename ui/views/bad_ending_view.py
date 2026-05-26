@@ -1,13 +1,17 @@
+from __future__ import annotations
+
 import flet as ft
 
 from controllers.main_controller import MainController
+from state.app_context import AppContext
 from ui.theme import BACKGROUND_COLOR, ERROR_COLOR
 
 
 class BadEndingView(ft.View):
-    def __init__(self, page: ft.Page):
+    def __init__(self, page: ft.Page, ctx: AppContext):
         super().__init__(route="/bad_ending")
         self.current_page = page
+        self.ctx = ctx
         self.controls = [
             ft.Container(
                 content=ft.Column(
@@ -23,7 +27,7 @@ class BadEndingView(ft.View):
                         ),
                         ft.Container(height=20),
                         ft.Text(
-                            f"Вы допустили {self.current_page.errors} ошибок.",
+                            f"Вы допустили {self.ctx.game.errors} ошибок.",
                             size=18,
                             text_align=ft.TextAlign.CENTER,
                             color=ft.Colors.GREY_300,
@@ -41,10 +45,10 @@ class BadEndingView(ft.View):
                             color=ft.Colors.GREY_300,
                         ),
                         ft.Container(height=30),
-                        ft.ElevatedButton(
+                        ft.Button(
                             "Попробовать ещё",
                             on_click=lambda e: MainController.restart(
-                                self.current_page
+                                self.current_page, self.ctx
                             ),
                             style=ft.ButtonStyle(
                                 shape=ft.RoundedRectangleBorder(radius=8),

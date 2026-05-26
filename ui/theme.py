@@ -6,7 +6,7 @@ PRIMARY_LIGHT_COLOR = ft.Colors.BLUE_200
 ERROR_COLOR = ft.Colors.RED_400
 BACKGROUND_COLOR = ft.Colors.GREY_900
 SURFACE_COLOR = ft.Colors.GREY_800
-SHADOW_COLOR = ft.Colors.BLACK38
+SHADOW_COLOR = ft.Colors.BLACK_38
 
 # Текстовые стили
 TITLE_STYLE = ft.TextStyle(size=24, weight=ft.FontWeight.BOLD, color=ft.Colors.WHITE)

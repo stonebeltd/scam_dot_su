@@ -5,10 +5,10 @@ import re
 import flet as ft
 
 from state.app_context import AppContext
-from ui.bad_ending_view import BadEndingView
-from ui.good_ending_view import GoodEndingView
-from ui.inbox_view import InboxView
-from ui.mail_view import MailView
+from ui.views.bad_ending_view import BadEndingView
+from ui.views.good_ending_view import GoodEndingView
+from ui.views.inbox_view import InboxView
+from ui.views.mail_view import MailView
 
 
 class AppRouter:
@@ -21,9 +21,8 @@ class AppRouter:
 
         views: list[ft.View] = [InboxView(self.page, self.ctx)]
 
-        mail_id = self._extract_mail_id(route)
-        if mail_id is not None:
-            views.append(MailView(self.page, self.ctx, mail_id))
+        if route == '/mail':
+            views.append(MailView(self.page, self.ctx))
         elif route == "/good_ending":
             views.append(GoodEndingView(self.page, self.ctx))
         elif route == "/bad_ending":
