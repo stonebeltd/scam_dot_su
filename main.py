@@ -1,28 +1,33 @@
 import os
-
+import asyncio
 import flet as ft
 
 from router.router import AppRouter
 from state.app_context import AppContext
+from ui.loading_view import show_loading_screen
 
 
 def main(page: ft.Page):
-    """
-    Точка входа.
-    """
-
     page.title = "scam.su"
-
-    ctx = AppContext()
-
     page.theme_mode = ft.ThemeMode.DARK
     page.bgcolor = ft.Colors.GREY_900
+    page.padding = 0
 
-    router = AppRouter(page, ctx)
-    page.on_route_change = router.route_change
-    page.on_view_pop = router.view_pop
-
-    router.route_change(None)
+    async def start_loading():
+        await show_loading_screen(page)
+        
+        page.controls.clear()
+        page.padding = 10
+        
+        ctx = AppContext()
+        router = AppRouter(page, ctx)
+        page.on_route_change = router.route_change
+        page.on_view_pop = router.view_pop
+        
+        router.route_change(None)
+        page.update()
+    
+    asyncio.create_task(start_loading())
 
 
 if __name__ == "__main__":
