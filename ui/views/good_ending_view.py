@@ -106,8 +106,8 @@ class GoodEndingView(ft.View):
                                                 text_align=ft.TextAlign.CENTER,
                                             ),
                                             ft.Text(
-                                                "И.И. Иванов",
-                                                size=11,
+                                                "Н.В. Солодкая",
+                                                size=12,
                                                 color=ft.Colors.GREY_500,
                                                 text_align=ft.TextAlign.CENTER,
                                             ),
