@@ -15,18 +15,18 @@ def main(page: ft.Page):
 
     async def start_loading():
         await show_loading_screen(page)
-        
+
         page.controls.clear()
         page.padding = 10
-        
+
         ctx = AppContext()
         router = AppRouter(page, ctx)
         page.on_route_change = router.route_change
         page.on_view_pop = router.view_pop
-        
+
         router.route_change(None)
         page.update()
-    
+
     asyncio.create_task(start_loading())
 
 
@@ -40,7 +40,7 @@ if __name__ == "__main__":
 
     ft.run(
         main=main,
-        view=ft.AppView.WEB_BROWSER,
+        view=ft.AppView.FLET_APP_WEB,
         host="0.0.0.0",
         port=port,
         assets_dir="favicon_assets",
