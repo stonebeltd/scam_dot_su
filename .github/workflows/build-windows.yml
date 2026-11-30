@@ -1,0 +1,46 @@
+name: Build Windows portable EXE
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "flet>=0.85.2" pyinstaller typing_extensions
+
+      - name: Pack single-file executable
+        run: >-
+          flet pack main.py
+          --name scam-dot-su
+          --product-name "scam.su"
+          --file-description "scam.su"
+          --add-data "favicon_assets:favicon_assets"
+          --yes
+
+      - name: Upload portable EXE
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/scam-dot-su.exe
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
