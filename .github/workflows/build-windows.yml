@@ -2,7 +2,7 @@ name: Build Windows portable EXE
 
 on:
   push:
-    branches: [main]
+    branches: ['**']
   workflow_dispatch:
 
 permissions:
